@@ -25,7 +25,7 @@ USER spring:spring
 
 # Copy the bootJar output and exclude any *-plain.jar artifact
 COPY --from=build /app/build/libs/*.jar /tmp/libs/
-RUN cp /tmp/libs/*$(ls /tmp/libs | grep -v -- '-plain\.jar$' | head -n 1) app.jar && rm -rf /tmp/libs
+RUN cp /tmp/libs/*$(ls /tmp/libs | grep -v -- '-plain\.jar$' | head -n 1) /tmp/app.jar && rm -rf /tmp/libs
 
 EXPOSE 8080
 ENV SERVER_PORT=8080

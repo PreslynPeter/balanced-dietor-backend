@@ -1,0 +1,11 @@
+.git/
+.github/
+.gradle/
+.env
+.env.*
+!.env.example
+src/main/resources/application-local.yaml
+src/main/resources/application-local.yml
+build/
+*.log
+.DS_Store
