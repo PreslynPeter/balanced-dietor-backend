@@ -21,10 +21,6 @@ spring:
   web:
     error:
       includeStacktrace: ${INCLUDE_STACKTRACE:never}
-  http:
-    client:
-      connect-timeout: 10s
-      read-timeout: 60s
 
 python:
   service:
