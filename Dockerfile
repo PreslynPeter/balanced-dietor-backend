@@ -19,13 +19,13 @@ RUN if [ -f ./gradlew ]; then ./gradlew bootJar -x test --no-daemon; else gradle
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-# Run as a non-root user for better container security
-RUN addgroup -S spring && adduser -S spring -G spring
-USER spring:spring
-
 # Copy the bootJar output and exclude any *-plain.jar artifact
 COPY --from=build /app/build/libs/*.jar /tmp/libs/
 RUN cp /tmp/libs/*$(ls /tmp/libs | grep -v -- '-plain\.jar$' | head -n 1) /tmp/app.jar && rm -rf /tmp/libs
+
+# Run as a non-root user for better container security
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring:spring
 
 EXPOSE 8080
 ENV SERVER_PORT=8080
